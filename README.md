@@ -1,8 +1,8 @@
 # Thiệp Cưới Online — Tông Xanh Dương & Trắng (Prototype)
 
-Trang thiệp cưới online hiện đại, nhẹ nhàng thanh thoát theo phong cách fine-art **Xanh dương & Trắng**, lấy cảm hứng từ các mẫu thiệp cưới Việt Nam nổi bật gần đây (hiệu ứng mở phong bì sáp xanh, cánh hoa bay nhẹ, lịch tháng đánh dấu ngày cưới, đếm ngược, bản đồ chỉ đường, hộp mừng cưới **VietQR**, sổ lưu bút & xác nhận tham dự).
+Trang thiệp cưới online hiện đại, nhẹ nhàng thanh thoát theo phong cách fine-art **Xanh dương & Trắng**, lấy cảm hứng từ các mẫu thiệp cưới Việt Nam nổi bật gần đây (hiệu ứng mở phong bì dấu sáp xanh, cánh hoa bay nhẹ, lịch tháng đánh dấu ngày cưới, đếm ngược, bản đồ chỉ đường, hộp mừng cưới **VietQR**, xác nhận tham dự RSVP).
 
-Mã nguồn hoàn toàn tĩnh (**HTML + CSS + JS**, không cần server hay build step), sẵn sàng lưu trên **GitHub** và phát hành miễn phí bằng **GitHub Pages**.
+Mã nguồn hoàn toàn tĩnh (**HTML + CSS + JS**, không cần server hay build step), sẵn sàng lưu trên **GitHub** và phát hành miễn phí bằng **GitHub Pages**. Bộ font tiếng Việt (**Playfair Display + Lora + Be Vietnam Pro**) được nhúng trực tiếp trong `assets/fonts/` để hiển thị sắc nét trên mọi thiết bị, không lo lỗi font khi mất mạng hoặc xem trên Windows.
 
 ## Cấu trúc thư mục
 
@@ -14,7 +14,8 @@ wedding-invitation/
 ├── data/
 │   └── wedding-config.json    # File dữ liệu duy nhất của thiệp cưới
 └── assets/
-    ├── images/                # Ảnh cưới (hiện đang dùng 6 ảnh mẫu AI tối ưu)
+    ├── fonts/                 # Font tiếng Việt nhúng sẵn (.woff2 + fonts.css)
+    ├── images/                # Ảnh cưới (6 ảnh mẫu AI tối ưu)
     └── music/                 # Nơi thả file nhạc nền .mp3 thật của bạn
 ```
 
@@ -26,12 +27,21 @@ wedding-invitation/
    - Đếm ngược thời gian thực, lịch tháng đánh dấu ngày cưới, tải lịch `.ics`, Google Maps chỉ đường.
    - Album ảnh có Lightbox phóng to.
    - Hộp mừng cưới tích hợp **VietQR** tự động cho cả Nhà Trai & Nhà Gái, sao chép số tài khoản 1 chạm.
-   - Xác nhận tham dự (RSVP) & gửi lời chúc hiển thị ngay.
+   - Form xác nhận tham dự (RSVP) gọn gàng.
 
 2. **Chế độ Quản trị (Admin Mode)**
    - Nhấn nút **Quản trị** (góc trên phải hoặc nút tròn góc dưới phải) — hoặc truy cập `?admin=1`.
    - Mã PIN mặc định bản prototype: `2026` (hoặc nhấn **"Vào nhanh bản Demo"**).
    - Chỉnh sửa **trực tiếp (live preview)**: tên cặp đôi, bố mẹ hai bên, ngày giờ cưới, địa điểm, thay ảnh cưới/album (upload hoặc URL), đổi nhạc nền (3 giai điệu có sẵn, upload MP3, hoặc dán link), thay thông tin ngân hàng/mã QR, tạo link mời riêng cho từng khách, xuất danh sách RSVP `.csv`, và tải file `wedding-config.json`.
+
+## Cách xem trên máy tính Windows (`F:\000.Emmmm\wedding-invitation`)
+
+1. Giải nén (hoặc `git clone`) toàn bộ thư mục vào `F:\000.Emmmm\wedding-invitation`.
+2. Mở file `index.html` trực tiếp bằng Chrome/Edge — hoặc mở terminal tại thư mục đó và chạy:
+   ```powershell
+   python -m http.server 4173
+   ```
+   rồi mở `http://localhost:4173` trên trình duyệt (khuyên dùng khi kiểm thử đọc `data/wedding-config.json`).
 
 ## Cách triển khai đơn giản lên GitHub Pages
 
@@ -40,12 +50,3 @@ wedding-invitation/
    - **Source**: `Deploy from a branch`
    - **Branch**: `main` / `/ (root)` → nhấn **Save**.
 3. Sau 1–2 phút, thiệp cưới sẽ hoạt động tại `https://<ten-github>.github.io/thiep-cuoi-online/`.
-
-## Khi có ảnh cưới & nhạc thật
-
-1. Mở trang web → vào **Quản trị**.
-2. Cập nhật thông tin, thử tải ảnh thật / nhạc MP3 / số tài khoản thật để xem trước.
-3. Chép ảnh thật (nén dung lượng nhẹ < 300KB/ảnh) vào `assets/images/` và file nhạc MP3 vào `assets/music/`.
-4. Trong tab **Lưu & GitHub**, nhấn **Tải wedding-config.json**, ghi đè vào `data/wedding-config.json` rồi `git push` lên GitHub.
-
-> **Lưu ý:** Dữ liệu RSVP/lời chúc trong bản prototype đang lưu ở `localStorage` của trình duyệt (đủ để demo nhanh). Khi cần thu thập RSVP từ nhiều khách mời trên nhiều điện thoại khác nhau, có thể nối thêm **Google Sheets (Apps Script)** hoặc **Formspree** miễn phí mà vẫn giữ nguyên GitHub Pages.

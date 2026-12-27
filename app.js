@@ -6,8 +6,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'wedding_invitation_config_v1';
-  const AUDIO_STORAGE_NOTE = 'wedding_invitation_custom_audio_name_v1';
+  const STORAGE_KEY = 'wedding_invitation_config_v2';
+  const AUDIO_STORAGE_NOTE = 'wedding_invitation_custom_audio_name_v2';
 
   const VIETNAM_BANKS = [
     { id: 'VCB', name: 'Vietcombank' },
@@ -110,28 +110,6 @@
       bio: 'Cô gái mê hoa cẩm tú cầu xanh, trà ấm buổi sớm và những chuyến đi có anh bên cạnh.',
       photo: 'assets/images/bride.jpg'
     },
-    story: [
-      {
-        date: '03 / 2023',
-        title: 'Lần đầu gặp gỡ',
-        desc: 'Một buổi chiều mưa nhẹ ở quán cà phê nhỏ tại Đà Lạt, hai ánh mắt tình cờ chạm nhau qua bản nhạc piano dịu êm.'
-      },
-      {
-        date: '11 / 2024',
-        title: 'Chuyến đi đầu tiên bên biển',
-        desc: 'Cùng đón bình minh xanh biếc bên bờ vịnh, hứa với nhau sẽ luôn nắm tay đi qua thật nhiều mùa sau.'
-      },
-      {
-        date: '08 / 2026',
-        title: 'Lời cầu hôn dưới tán hoa trắng',
-        desc: 'Khoảnh khắc anh trao chiếc nhẫn nhỏ cùng câu hỏi giản dị nhất, và em khẽ gật đầu giữa làn gió thu.'
-      },
-      {
-        date: '05 / 2027',
-        title: 'Về chung một nhà',
-        desc: 'Chương mới bắt đầu bằng tình yêu thương, sự chúc phúc của gia đình và những người bạn trân quý nhất.'
-      }
-    ],
     events: [
       {
         id: 'ceremony',
@@ -189,7 +167,7 @@
     },
     gifts: {
       heading: 'Hộp Mừng Cưới',
-      note: 'Sự hiện diện và lời chúc phúc của quý khách là món quà quý giá nhất với chúng tôi. Nếu ở xa hoặc chưa thể tham dự, quý khách có thể gửi lời chúc và quà mừng qua thông tin dưới đây.',
+      note: 'Sự hiện diện của quý khách là niềm vinh hạnh lớn nhất với gia đình chúng tôi. Nếu ở xa hoặc chưa thể tham dự, quý khách có thể gửi quà mừng qua thông tin dưới đây.',
       accounts: [
         {
           id: 'groom-bank',
@@ -213,32 +191,29 @@
         }
       ]
     },
-    wishes: [
+    rsvps: [
       {
-        id: 'w1',
+        id: 'r1',
         name: 'Chị Lan Anh & Gia đình',
         side: 'Nhà gái',
         attendance: 'yes',
         guests: 2,
-        message: 'Chúc hai em trăm năm hạnh phúc, luôn dịu dàng và yêu thương nhau như ngày đầu tiên!',
         createdAt: '2026-12-20T09:30:00Z'
       },
       {
-        id: 'w2',
+        id: 'r2',
         name: 'Hoàng Nam',
         side: 'Nhà trai',
         attendance: 'yes',
         guests: 1,
-        message: 'Quá đẹp đôi luôn Quân ơi! Chắc chắn có mặt đúng giờ để nâng ly chúc mừng hai bạn.',
         createdAt: '2026-12-21T14:15:00Z'
       },
       {
-        id: 'w3',
+        id: 'r3',
         name: 'Cô Thảo (Đà Lạt)',
         side: 'Nhà gái',
         attendance: 'yes',
         guests: 3,
-        message: 'Thiệp xanh trắng thanh thoát quá con ơi. Chúc hai cháu sớm viên mãn và luôn bình an.',
         createdAt: '2026-12-22T08:00:00Z'
       }
     ],
@@ -484,7 +459,6 @@
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, size, size);
 
-    // Simple hash PRNG
     let h = 2166136261;
     for (let i = 0; i < seedText.length; i++) {
       h ^= seedText.charCodeAt(i);
@@ -524,7 +498,6 @@
     drawFinder(cells - 7, 0);
     drawFinder(0, cells - 7);
 
-    // Center monogram badge
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(pad + 9.5 * cell, pad + 9.5 * cell, 6 * cell, 6 * cell);
     ctx.strokeStyle = '#91b3d2';
@@ -604,15 +577,6 @@
     renderCalendar();
     startCountdown();
 
-    // Story timeline
-    $('storyTimeline').innerHTML = state.story.map(item => `
-      <article class="timeline-item">
-        <p class="timeline-date">${esc(item.date)}</p>
-        <h3 class="timeline-title">${esc(item.title)}</h3>
-        <p class="timeline-desc">${esc(item.desc)}</p>
-      </article>
-    `).join('');
-
     // Venue Banner & Events
     $('venueBannerImg').src = state.venueBanner.image;
     setText('venueBannerCaption', state.venueBanner.caption);
@@ -662,9 +626,6 @@
     setText('giftsNote', state.gifts.note);
     renderGifts();
 
-    // Wishes
-    renderWishes();
-
     // Footer
     setText('footerMonogram', state.meta.monogram);
     setText('footerTitle', state.footer.thankYouTitle);
@@ -681,7 +642,7 @@
     setText('calYearTitle', String(year));
 
     const firstDay = new Date(year, month - 1, 1);
-    const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+    const startOffset = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(year, month, 0).getDate();
 
     const cells = [];
@@ -739,14 +700,13 @@
           </div>
           <div class="gift-actions">
             <button type="button" class="btn-primary btn-sm" data-copy-acc="${esc(acc.accountNumber)}">Sao chép STK</button>
-            <button type="button" class="btn-outline btn-sm" data-copy-note="${esc(acc.transferNote)}">Copy lời nhắn</button>
+            <button type="button" class="btn-outline btn-sm" data-copy-note="${esc(acc.transferNote)}">Copy nội dung</button>
           </div>
           <p class="gift-demo-badge">${acc.customQrImage ? 'Mã QR tùy chỉnh đã tải lên' : 'Tự động tạo VietQR · Thay số TK mẫu trong mục Quản trị'}</p>
         </article>
       `;
     }).join('');
 
-    // Offline fallback QR matrix if remote VietQR fails
     grid.querySelectorAll('img[data-qr-idx]').forEach(img => {
       img.addEventListener('error', () => {
         const idx = Number(img.dataset.qrIdx);
@@ -766,27 +726,6 @@
     grid.querySelectorAll('[data-copy-note]').forEach(btn => {
       btn.addEventListener('click', () => copyText(btn.dataset.copyNote, 'Đã sao chép nội dung chuyển khoản!'));
     });
-  }
-
-  function renderWishes() {
-    const list = $('wishesList');
-    const wishes = state.wishes || [];
-    setText('wishesCount', `${wishes.length} lời chúc`);
-    if (!wishes.length) {
-      list.innerHTML = '<p class="admin-hint">Hãy là người đầu tiên gửi lời chúc mừng đến cô dâu & chú rể nhé!</p>';
-      return;
-    }
-    list.innerHTML = wishes.slice().reverse().map(w => `
-      <article class="wish-item">
-        <div class="wish-top">
-          <span class="wish-author">${esc(w.name)}</span>
-          <span class="wish-badge ${w.attendance === 'no' ? 'is-absent' : ''}">
-            ${w.attendance === 'yes' ? `Tham dự (${esc(w.guests || 1)}) · ${esc(w.side)}` : `Vắng mặt · ${esc(w.side)}`}
-          </span>
-        </div>
-        <p class="wish-msg">${esc(w.message)}</p>
-      </article>
-    `).join('');
   }
 
   function copyText(text, successMsg) {
@@ -1126,26 +1065,6 @@
           </div>
         `).join('')}
       </div>
-
-      <div class="admin-section">
-        <h3 class="admin-section-title">
-          <span>Câu chuyện tình yêu</span>
-          <button type="button" class="btn-outline btn-sm" id="addStoryBtn">+ Thêm mốc</button>
-        </h3>
-        ${state.story.map((st, i) => `
-          <div class="admin-card">
-            <div class="inline-row" style="justify-content:space-between;margin-bottom:8px;">
-              <strong style="font-size:0.78rem;color:var(--blue-primary)">Mốc #${i + 1}</strong>
-              <button type="button" class="link-btn" data-del-story="${i}" style="color:#a44242">Xóa</button>
-            </div>
-            <div class="form-row">
-              <div class="form-group"><label>Thời gian</label><input data-story="${i}" data-field="date" value="${esc(st.date)}" /></div>
-              <div class="form-group"><label>Tiêu đề</label><input data-story="${i}" data-field="title" value="${esc(st.title)}" /></div>
-            </div>
-            <div class="form-group" style="margin-bottom:0"><label>Nội dung</label><textarea data-story="${i}" data-field="desc" rows="2">${esc(st.desc)}</textarea></div>
-          </div>
-        `).join('')}
-      </div>
     `;
   }
 
@@ -1158,7 +1077,7 @@
     ];
     return `
       <div class="admin-section">
-        <p class="admin-hint">Bạn có thể tải ảnh trực tiếp từ máy tính/điện thoại (tự động nén gọn để xem thử ngay) hoặc dán link ảnh (Cloudinary, GitHub Raw, Imgur...). Sau khi ưng ý, nhấn <strong>Lưu &amp; GitHub → Tải wedding-config.json</strong>.</p>
+        <p class="admin-hint">Bạn có thể tải ảnh trực tiếp từ máy tính/điện thoại (tự động nén gọn để xem thử ngay) hoặc dán link ảnh (Cloudinary, GitHub Raw, Imgur...). Sau khi ưng ý, nhấn <strong>GitHub → Tải wedding-config.json</strong>.</p>
         <h3 class="admin-section-title">Ảnh chính trên thiệp</h3>
         ${slots.map(s => `
           <div class="admin-photo-row">
@@ -1251,7 +1170,7 @@
           <input data-bind="gifts.heading" value="${esc(state.gifts.heading)}" />
         </div>
         <div class="form-group">
-          <label>Lời nhắn chân thành</label>
+          <label>Lời nhắn ngắn</label>
           <textarea data-bind="gifts.note" rows="3">${esc(state.gifts.note)}</textarea>
         </div>
       </div>
@@ -1284,15 +1203,16 @@
   }
 
   function buildGithubTab() {
-    const wishes = state.wishes || [];
-    const attending = wishes.filter(w => w.attendance === 'yes');
-    const totalPeople = attending.reduce((sum, w) => sum + (Number(w.guests) || 1), 0);
+    const rsvps = state.rsvps || [];
+    const attending = rsvps.filter(r => r.attendance === 'yes');
+    const absent = rsvps.filter(r => r.attendance === 'no');
+    const totalPeople = attending.reduce((sum, r) => sum + (Number(r.guests) || 1), 0);
     return `
       <div class="admin-section">
         <h3 class="admin-section-title">Thống kê xác nhận tham dự (RSVP)</h3>
         <div class="stats-mini-grid">
-          <div class="stat-mini"><strong>${wishes.length}</strong><span>Lời chúc</span></div>
           <div class="stat-mini"><strong>${attending.length}</strong><span>Nhóm đến dự</span></div>
+          <div class="stat-mini"><strong>${absent.length}</strong><span>Vắng mặt</span></div>
           <div class="stat-mini"><strong>${totalPeople}</strong><span>Tổng số khách</span></div>
         </div>
         <button type="button" class="btn-outline btn-sm" id="exportRsvpCsvBtn">Xuất danh sách RSVP (.csv)</button>
@@ -1302,7 +1222,7 @@
         <h3 class="admin-section-title">Lưu cấu hình lên GitHub Pages</h3>
         <p class="admin-hint">Vì trang chạy hoàn toàn tĩnh (không cần server/database), mọi thay đổi trên web có thể xuất thành 1 file duy nhất để cập nhật thẳng lên GitHub:</p>
         <ol class="github-steps">
-          <li>Nhấn <strong>Tải file wedding-config.json</strong> bên dưới.</li>
+          <li>Nhấn <strong>Tải wedding-config.json</strong> bên dưới.</li>
           <li>Chép ảnh thật vào <code>assets/images/</code> và nhạc MP3 vào <code>assets/music/</code> (nếu có).</li>
           <li>Ghi đè file <code>data/wedding-config.json</code> rồi commit &amp; push lên GitHub Pages.</li>
         </ol>
@@ -1314,19 +1234,20 @@
       </div>
 
       <div class="admin-section">
-        <h3 class="admin-section-title">Quản lý lời chúc</h3>
-        ${wishes.length ? wishes.slice().reverse().map((w, revIdx) => {
-          const idx = wishes.length - 1 - revIdx;
+        <h3 class="admin-section-title">Danh sách phản hồi (${rsvps.length})</h3>
+        ${rsvps.length ? rsvps.slice().reverse().map((r, revIdx) => {
+          const idx = rsvps.length - 1 - revIdx;
+          const badge = r.attendance === 'yes' ? `Tham dự (${esc(r.guests || 1)})` : 'Vắng mặt';
           return `
             <div class="admin-card" style="padding:10px 12px;">
               <div class="inline-row" style="justify-content:space-between;">
-                <strong style="font-size:0.82rem;color:var(--ink-deep)">${esc(w.name)}</strong>
-                <button type="button" class="link-btn" data-del-wish="${idx}" style="color:#a44242">Xóa</button>
+                <strong style="font-size:0.82rem;color:var(--ink-deep)">${esc(r.name)}</strong>
+                <button type="button" class="link-btn" data-del-rsvp="${idx}" style="color:#a44242">Xóa</button>
               </div>
-              <p style="margin:4px 0 0;font-size:0.79rem;color:var(--ink-muted)">${esc(w.message)}</p>
+              <p style="margin:3px 0 0;font-size:0.77rem;color:var(--ink-muted)">${esc(r.side)} · ${badge}</p>
             </div>
           `;
-        }).join('') : '<p class="admin-hint">Chưa có lời chúc nào.</p>'}
+        }).join('') : '<p class="admin-hint">Chưa có phản hồi tham dự nào.</p>'}
       </div>
     `;
   }
@@ -1343,7 +1264,6 @@
   function bindAdminTabEvents(tab) {
     const body = $('adminBody');
 
-    // Generic dot-path bindings (live preview!)
     body.querySelectorAll('[data-bind]').forEach(el => {
       el.addEventListener('input', () => {
         setPath(state, el.dataset.bind, el.value);
@@ -1396,27 +1316,6 @@
           renderGuest();
           saveState(true);
         });
-      });
-      body.querySelectorAll('[data-story]').forEach(el => {
-        el.addEventListener('input', () => {
-          state.story[Number(el.dataset.story)][el.dataset.field] = el.value;
-          renderGuest();
-          saveState(true);
-        });
-      });
-      body.querySelectorAll('[data-del-story]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.story.splice(Number(btn.dataset.delStory), 1);
-          renderGuest();
-          saveState(true);
-          renderAdminTab('events');
-        });
-      });
-      $('addStoryBtn')?.addEventListener('click', () => {
-        state.story.push({ date: '2027', title: 'Kỷ niệm mới', desc: 'Nhập câu chuyện đáng nhớ của hai bạn...' });
-        renderGuest();
-        saveState(true);
-        renderAdminTab('events');
       });
     }
 
@@ -1623,10 +1522,9 @@
         renderAdminTab('github');
         showToast('Đã khôi phục dữ liệu mẫu ban đầu.');
       });
-      body.querySelectorAll('[data-del-wish]').forEach(btn => {
+      body.querySelectorAll('[data-del-rsvp]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.wishes.splice(Number(btn.dataset.delWish), 1);
-          renderGuest();
+          state.rsvps.splice(Number(btn.dataset.delRsvp), 1);
           saveState(true);
           renderAdminTab('github');
         });
@@ -1646,15 +1544,14 @@
   }
 
   function exportRsvpCsv() {
-    const rows = [['Tên khách', 'Khách của', 'Tham dự', 'Số người', 'Lời chúc', 'Thời gian']];
-    (state.wishes || []).forEach(w => {
+    const rows = [['Tên khách', 'Khách của', 'Tham dự', 'Số người', 'Thời gian']];
+    (state.rsvps || []).forEach(r => {
       rows.push([
-        w.name,
-        w.side,
-        w.attendance === 'yes' ? 'Có' : 'Không',
-        String(w.guests || 1),
-        w.message,
-        w.createdAt || ''
+        r.name,
+        r.side,
+        r.attendance === 'yes' ? 'Có' : 'Không',
+        String(r.guests ?? 0),
+        r.createdAt || ''
       ]);
     });
     const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -1678,7 +1575,7 @@
         base = deepMerge(base, remote);
       }
     } catch {
-      // Running directly from file:// or offline -> use embedded DEFAULT_CONFIG
+      // Fallback to DEFAULT_CONFIG when opened offline or directly via file://
     }
 
     try {
@@ -1687,7 +1584,7 @@
         base = deepMerge(base, JSON.parse(saved));
       }
     } catch {
-      // Ignore corrupt local storage
+      // Ignore corrupt localStorage
     }
 
     state = base;
@@ -1701,42 +1598,37 @@
     renderGuest();
     initPetals();
 
-    // Envelope triggers
     $('openEnvelopeBtn').addEventListener('click', openEnvelope);
     $('openEnvelopeCta').addEventListener('click', openEnvelope);
     $('reopenEnvelopeBtn').addEventListener('click', reopenEnvelope);
-
-    // Calendar ICS
     $('downloadIcsBtn').addEventListener('click', downloadIcs);
-
-    // Music toggle
     $('musicToggleBtn').addEventListener('click', () => musicEngine.toggle());
 
-    // RSVP form
     $('rsvpForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = $('rsvpName').value.trim();
       const side = $('rsvpSide').value;
       const guests = Math.max(1, Number($('rsvpGuests').value) || 1);
       const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'yes';
-      const message = $('rsvpMessage').value.trim();
-      if (!name || !message) return;
-      state.wishes.push({
-        id: `w-${Date.now()}`,
+      if (!name) return;
+      state.rsvps.push({
+        id: `r-${Date.now()}`,
         name,
         side,
         attendance,
         guests: attendance === 'yes' ? guests : 0,
-        message,
         createdAt: new Date().toISOString()
       });
-      renderWishes();
       saveState(true);
+      const feedback = $('rsvpFeedback');
+      feedback.textContent = attendance === 'yes'
+        ? `Cảm ơn ${name}! Gia đình rất mong được đón tiếp bạn.`
+        : `Cảm ơn ${name} đã phản hồi. Rất tiếc khi không thể gặp bạn trong ngày vui!`;
+      feedback.hidden = false;
       e.target.reset();
-      showToast('Cảm ơn bạn đã xác nhận & gửi lời chúc yêu thương!');
+      showToast('Đã ghi nhận xác nhận tham dự!');
     });
 
-    // Lightbox events
     $('lightboxClose').addEventListener('click', closeLightbox);
     $('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
     $('lightboxNext').addEventListener('click', () => stepLightbox(1));
@@ -1750,7 +1642,6 @@
       if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
-    // Admin triggers
     $('openAdminTopBtn').addEventListener('click', requestAdminAccess);
     $('openAdminFab').addEventListener('click', requestAdminAccess);
     $('pinCloseBtn').addEventListener('click', () => { $('pinModal').hidden = true; });
@@ -1777,12 +1668,10 @@
       btn.addEventListener('click', () => renderAdminTab(btn.dataset.tab));
     });
 
-    // Open admin directly via ?admin=1
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       openAdminDrawer();
     }
 
-    // Keep hero immediately revealed when envelope opens
     document.querySelectorAll('.hero-section .reveal').forEach(el => el.classList.add('is-visible'));
   }
 

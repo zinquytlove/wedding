@@ -6,9 +6,7 @@
   <title>Thiệp Cưới Online — Minh Quân &amp; Thanh Trúc</title>
   <meta name="description" content="Trân trọng kính mời quý khách đến chung vui trong lễ cưới của Hoàng Minh Quân và Trần Ngọc Thanh Trúc." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234877a1'/%3E%3Cpath d='M16 23.5c-.4 0-8-4.9-8-10.1C8 10.2 10.4 8 13.1 8c1.4 0 2.4.7 2.9 1.6.5-.9 1.5-1.6 2.9-1.6 2.7 0 5.1 2.2 5.1 5.4 0 5.2-7.6 10.1-8 10.1z' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -61,7 +59,7 @@
         <a href="#events">Lễ cưới</a>
         <a href="#gallery">Album</a>
         <a href="#gifts">Mừng cưới</a>
-        <a href="#rsvp">Lời chúc</a>
+        <a href="#rsvp">Xác nhận</a>
       </nav>
       <div class="nav-actions">
         <button type="button" class="nav-pill-btn" id="reopenEnvelopeBtn" title="Xem lại hiệu ứng mở phong bì">Phong bì</button>
@@ -122,9 +120,9 @@
               <img id="heroCoverImg" src="assets/images/hero-couple.jpg" alt="Ảnh cưới Minh Quân và Thanh Trúc" />
             </div>
             <div class="hero-date-caption">
-              <span id="heroSolarShort">Chủ Nhật, 24/05/2027</span>
+              <span id="heroSolarShort">24/05/2027</span>
               <span class="caption-sep">|</span>
-              <span id="heroLunarShort">19/04 Đinh Mùi</span>
+              <span id="heroLunarShort">19 tháng 04 năm Đinh Mùi</span>
             </div>
             <p class="ai-demo-note" id="aiDemoBanner">Ảnh minh họa AI — bạn có thể thay bằng ảnh cưới thật trong mục <strong>Quản trị</strong></p>
           </div>
@@ -228,20 +226,8 @@
         </div>
       </section>
 
-      <!-- Love Story Timeline -->
-      <section id="story" class="section section-mist">
-        <div class="container container-narrow">
-          <div class="section-header reveal">
-            <p class="section-eyebrow">HÀNH TRÌNH YÊU THƯƠNG</p>
-            <h2 class="section-title">Chuyện của chúng tôi</h2>
-            <div class="ornament-divider" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="M12 20.5c-.4 0-8-4.9-8-10.2C4 7 6.5 4.8 9.2 4.8c1.5 0 2.4.8 2.8 1.6.4-.8 1.3-1.6 2.8-1.6C17.5 4.8 20 7 20 10.3c0 5.3-7.6 10.2-8 10.2z"/></svg><span></span></div>
-          </div>
-          <div class="timeline" id="storyTimeline"></div>
-        </div>
-      </section>
-
       <!-- Events & Venue -->
-      <section id="events" class="section">
+      <section id="events" class="section section-mist">
         <div class="container">
           <div class="section-header reveal">
             <p class="section-eyebrow">THỜI GIAN &amp; ĐỊA ĐIỂM</p>
@@ -268,7 +254,7 @@
       </section>
 
       <!-- Photo Gallery -->
-      <section id="gallery" class="section section-mist">
+      <section id="gallery" class="section">
         <div class="container">
           <div class="section-header reveal">
             <p class="section-eyebrow">KHOẢNH KHẮC NGỌT NGÀO</p>
@@ -280,7 +266,7 @@
       </section>
 
       <!-- Gift / VietQR Section -->
-      <section id="gifts" class="section">
+      <section id="gifts" class="section section-mist">
         <div class="container">
           <div class="section-header reveal">
             <p class="section-eyebrow">HỘP QUÀ MỪNG</p>
@@ -292,67 +278,53 @@
         </div>
       </section>
 
-      <!-- RSVP & Guestbook -->
-      <section id="rsvp" class="section section-mist">
+      <!-- RSVP Only (Centered, Clean) -->
+      <section id="rsvp" class="section">
         <div class="container">
           <div class="section-header reveal">
-            <p class="section-eyebrow">SỔ LƯU BÚT &amp; RSVP</p>
-            <h2 class="section-title">Xác nhận tham dự &amp; Gửi lời chúc</h2>
-            <p class="section-subtitle">Phản hồi của quý khách giúp gia đình chuẩn bị đón tiếp chu đáo hơn.</p>
+            <p class="section-eyebrow">XÁC NHẬN THAM DỰ</p>
+            <h2 class="section-title">Phản hồi của quý khách</h2>
+            <p class="section-subtitle">Vui lòng xác nhận trước ngày cưới để gia đình chuẩn bị đón tiếp chu đáo hơn.</p>
           </div>
 
-          <div class="rsvp-layout">
-            <form class="rsvp-card reveal" id="rsvpForm">
-              <div class="form-group">
-                <label for="rsvpName">Tên của bạn</label>
-                <input id="rsvpName" type="text" required placeholder="Ví dụ: Anh Minh & Gia đình" />
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="rsvpSide">Khách mời của</label>
-                  <select id="rsvpSide">
-                    <option value="Nhà trai">Nhà trai</option>
-                    <option value="Nhà gái">Nhà gái</option>
-                    <option value="Cả hai">Bạn chung của hai bạn</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="rsvpGuests">Số lượng người</label>
-                  <input id="rsvpGuests" type="number" min="1" max="10" value="1" />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <span class="label-text">Bạn có thể tham dự không?</span>
-                <div class="radio-pills">
-                  <label class="radio-pill">
-                    <input type="radio" name="attendance" value="yes" checked />
-                    <span>Sẽ tham dự</span>
-                  </label>
-                  <label class="radio-pill">
-                    <input type="radio" name="attendance" value="no" />
-                    <span>Rất tiếc vắng mặt</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="rsvpMessage">Lời chúc gửi đến cô dâu &amp; chú rể</label>
-                <textarea id="rsvpMessage" rows="3" required placeholder="Viết vài dòng yêu thương gửi đến hai bạn..."></textarea>
-              </div>
-
-              <button type="submit" class="btn-primary btn-block">Gửi xác nhận &amp; lời chúc</button>
-            </form>
-
-            <div class="wishes-panel reveal">
-              <div class="wishes-header">
-                <h3>Lời chúc từ người thương</h3>
-                <span class="wishes-count" id="wishesCount">0 lời chúc</span>
-              </div>
-              <div class="wishes-list" id="wishesList"></div>
+          <form class="rsvp-card rsvp-card-centered reveal" id="rsvpForm">
+            <div class="form-group">
+              <label for="rsvpName">Tên của bạn</label>
+              <input id="rsvpName" type="text" required placeholder="Ví dụ: Anh Minh & Gia đình" />
             </div>
-          </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rsvpSide">Khách mời của</label>
+                <select id="rsvpSide">
+                  <option value="Nhà trai">Nhà trai</option>
+                  <option value="Nhà gái">Nhà gái</option>
+                  <option value="Cả hai">Bạn chung của hai bạn</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="rsvpGuests">Số lượng người</label>
+                <input id="rsvpGuests" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="label-text">Bạn có thể tham dự không?</span>
+              <div class="radio-pills">
+                <label class="radio-pill">
+                  <input type="radio" name="attendance" value="yes" checked />
+                  <span>Sẽ tham dự</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="attendance" value="no" />
+                  <span>Rất tiếc vắng mặt</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Gửi xác nhận tham dự</button>
+            <p class="rsvp-feedback" id="rsvpFeedback" hidden></p>
+          </form>
         </div>
       </section>
     </main>
