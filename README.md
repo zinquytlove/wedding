@@ -3,7 +3,7 @@
 Trang thiệp cưới online tông **Xanh dương & Trắng** thanh thoát, tối ưu hiển thị trên điện thoại và máy tính, triển khai miễn phí trên **GitHub Pages**.
 
 - **Trang web live:** `https://zinquytlove.github.io/wedding/`
-- **Font tiếng Việt nhúng sẵn** (`assets/fonts/`): Playfair Display + Lora + Be Vietnam Pro (không phụ thuộc CDN).
+- **Font tiếng Việt nhúng sẵn** (`assets/fonts/`): **Lora + Be Vietnam Pro** (file đầy đủ bảng mã Unicode tiếng Việt, không bị tách subset hay lệch dấu).
 
 ## Cấu trúc thư mục
 
