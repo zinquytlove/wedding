@@ -78,16 +78,6 @@
     "image": "assets/images/gallery-venue.jpg",
     "caption": "Không gian tiệc cưới gợi ý · The Glasshouse Garden"
   },
-  "dressCode": {
-    "title": "Trang phục gợi ý",
-    "note": "Để buổi tiệc thêm hài hòa và lên hình thật dịu mắt, mong quý khách ưu tiên các sắc màu nhẹ nhàng sau:",
-    "colors": [
-      { "name": "Trắng kem", "hex": "#FAF8F4" },
-      { "name": "Xanh băng", "hex": "#D5E4F0" },
-      { "name": "Xanh khói", "hex": "#6E92B5" },
-      { "name": "Xanh hải quân", "hex": "#223A54" }
-    ]
-  },
   "gallery": [
     {
       "id": "g1",
@@ -153,34 +143,13 @@
       }
     ]
   },
-  "rsvps": [
-    {
-      "id": "r1",
-      "name": "Chị Lan Anh & Gia đình",
-      "side": "Nhà gái",
-      "attendance": "yes",
-      "guests": 2,
-      "createdAt": "2026-12-20T09:30:00Z"
-    },
-    {
-      "id": "r2",
-      "name": "Hoàng Nam",
-      "side": "Nhà trai",
-      "attendance": "yes",
-      "guests": 1,
-      "createdAt": "2026-12-21T14:15:00Z"
-    },
-    {
-      "id": "r3",
-      "name": "Cô Thảo (Đà Lạt)",
-      "side": "Nhà gái",
-      "attendance": "yes",
-      "guests": 3,
-      "createdAt": "2026-12-22T08:00:00Z"
-    }
-  ],
+  "closing": {
+    "eyebrow": "LỜI MỜI & CẢM ƠN",
+    "title": "Hẹn gặp bạn trong ngày vui",
+    "message": "Ngày trọng đại sẽ trở nên trọn vẹn hơn bao giờ hết khi có sự hiện diện, nụ cười và lời chúc tốt đẹp của gia đình, người thân và những người bạn trân quý. Rất hân hạnh được đón tiếp quý khách đến chung vui cùng hai gia đình chúng tôi.",
+    "signature": "Trân trọng, Minh Quân & Thanh Trúc"
+  },
   "footer": {
-    "thankYouTitle": "Trân trọng cảm ơn",
-    "thankYouText": "Rất hân hạnh được đón tiếp quý khách trong ngày hạnh phúc nhất của cuộc đời chúng tôi."
+    "note": "Thiết kế thiệp cưới online · Sẵn sàng triển khai trên GitHub Pages"
   }
 }

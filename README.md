@@ -27,12 +27,12 @@ wedding-invitation/
    - Đếm ngược thời gian thực, lịch tháng đánh dấu ngày cưới, tải lịch `.ics`, Google Maps chỉ đường.
    - Album ảnh có Lightbox phóng to.
    - Hộp mừng cưới tích hợp **VietQR** tự động cho cả Nhà Trai & Nhà Gái, sao chép số tài khoản 1 chạm.
-   - Form xác nhận tham dự (RSVP) gọn gàng.
+   - Thẻ **Lời mời & Cảm ơn** trang nhã ở cuối trang.
 
 2. **Chế độ Quản trị (Admin Mode)**
    - Nhấn nút **Quản trị** (góc trên phải hoặc nút tròn góc dưới phải) — hoặc truy cập `?admin=1`.
    - Mã PIN mặc định bản prototype: `2026` (hoặc nhấn **"Vào nhanh bản Demo"**).
-   - Chỉnh sửa **trực tiếp (live preview)**: tên cặp đôi, bố mẹ hai bên, ngày giờ cưới, địa điểm, thay ảnh cưới/album (upload hoặc URL), đổi nhạc nền (3 giai điệu có sẵn, upload MP3, hoặc dán link), thay thông tin ngân hàng/mã QR, tạo link mời riêng cho từng khách, xuất danh sách RSVP `.csv`, và tải file `wedding-config.json`.
+   - Chỉnh sửa **trực tiếp (live preview)**: tên cặp đôi, bố mẹ hai bên, lời mời/cảm ơn cuối trang, ngày giờ cưới, địa điểm, thay ảnh cưới/album (upload hoặc URL), đổi nhạc nền (3 giai điệu có sẵn, upload MP3, hoặc dán link), thay thông tin ngân hàng/mã QR, tạo link mời riêng cho từng khách, và tải file `wedding-config.json`.
 
 ## Cách xem trên máy tính Windows (`F:\000.Emmmm\wedding-invitation`)
 

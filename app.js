@@ -6,8 +6,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'wedding_invitation_config_v2';
-  const AUDIO_STORAGE_NOTE = 'wedding_invitation_custom_audio_name_v2';
+  const STORAGE_KEY = 'wedding_invitation_config_v3';
+  const AUDIO_STORAGE_NOTE = 'wedding_invitation_custom_audio_name_v3';
 
   const VIETNAM_BANKS = [
     { id: 'VCB', name: 'Vietcombank' },
@@ -140,16 +140,6 @@
       image: 'assets/images/gallery-venue.jpg',
       caption: 'Không gian tiệc cưới gợi ý · The Glasshouse Garden'
     },
-    dressCode: {
-      title: 'Trang phục gợi ý',
-      note: 'Để buổi tiệc thêm hài hòa và lên hình thật dịu mắt, mong quý khách ưu tiên các sắc màu nhẹ nhàng sau:',
-      colors: [
-        { name: 'Trắng kem', hex: '#FAF8F4' },
-        { name: 'Xanh băng', hex: '#D5E4F0' },
-        { name: 'Xanh khói', hex: '#6E92B5' },
-        { name: 'Xanh hải quân', hex: '#223A54' }
-      ]
-    },
     gallery: [
       { id: 'g1', src: 'assets/images/hero-couple.jpg', caption: 'Dưới vòm hoa cẩm tú cầu xanh' },
       { id: 'g2', src: 'assets/images/gallery-coast.jpg', caption: 'Hoàng hôn dịu dàng bên biển' },
@@ -191,35 +181,14 @@
         }
       ]
     },
-    rsvps: [
-      {
-        id: 'r1',
-        name: 'Chị Lan Anh & Gia đình',
-        side: 'Nhà gái',
-        attendance: 'yes',
-        guests: 2,
-        createdAt: '2026-12-20T09:30:00Z'
-      },
-      {
-        id: 'r2',
-        name: 'Hoàng Nam',
-        side: 'Nhà trai',
-        attendance: 'yes',
-        guests: 1,
-        createdAt: '2026-12-21T14:15:00Z'
-      },
-      {
-        id: 'r3',
-        name: 'Cô Thảo (Đà Lạt)',
-        side: 'Nhà gái',
-        attendance: 'yes',
-        guests: 3,
-        createdAt: '2026-12-22T08:00:00Z'
-      }
-    ],
+    closing: {
+      eyebrow: 'LỜI MỜI & CẢM ƠN',
+      title: 'Hẹn gặp bạn trong ngày vui',
+      message: 'Ngày trọng đại sẽ trở nên trọn vẹn hơn bao giờ hết khi có sự hiện diện, nụ cười và lời chúc tốt đẹp của gia đình, người thân và những người bạn trân quý. Rất hân hạnh được đón tiếp quý khách đến chung vui cùng hai gia đình chúng tôi.',
+      signature: 'Trân trọng, Minh Quân & Thanh Trúc'
+    },
     footer: {
-      thankYouTitle: 'Trân trọng cảm ơn',
-      thankYouText: 'Rất hân hạnh được đón tiếp quý khách trong ngày hạnh phúc nhất của cuộc đời chúng tôi.'
+      note: 'Thiết kế thiệp cưới online · Sẵn sàng triển khai trên GitHub Pages'
     }
   };
 
@@ -599,16 +568,6 @@
       </article>
     `).join('');
 
-    // Dress code
-    setText('dressCodeTitle', state.dressCode.title);
-    setText('dressCodeNote', state.dressCode.note);
-    $('dressCodeSwatches').innerHTML = state.dressCode.colors.map(c => `
-      <div class="swatch-item">
-        <span class="swatch-circle" style="background:${esc(c.hex)}"></span>
-        <span>${esc(c.name)}</span>
-      </div>
-    `).join('');
-
     // Gallery
     $('galleryGrid').innerHTML = state.gallery.map((photo, idx) => `
       <button type="button" class="gallery-item" data-gallery-idx="${idx}" aria-label="Xem ảnh: ${esc(photo.caption)}">
@@ -626,11 +585,17 @@
     setText('giftsNote', state.gifts.note);
     renderGifts();
 
+    // Closing Invitation / Thank You Note
+    setText('closingEyebrow', state.closing.eyebrow);
+    setText('closingTitle', state.closing.title);
+    setText('closingMessage', state.closing.message);
+    setText('closingSignature', state.closing.signature);
+
     // Footer
     setText('footerMonogram', state.meta.monogram);
-    setText('footerTitle', state.footer.thankYouTitle);
-    setText('footerText', state.footer.thankYouText);
     setText('footerNames', `${state.groom.shortName} & ${state.bride.shortName}`);
+    setText('footerDate', state.hero.dateDisplay);
+    setText('footerMeta', state.footer.note);
   }
 
   function renderCalendar() {
@@ -793,7 +758,7 @@
       `DTEND:${fmt(end)}`,
       `SUMMARY:Đám cưới ${state.groom.shortName} & ${state.bride.shortName}`,
       `LOCATION:${mainEvent.venue || ''} - ${mainEvent.address || ''}`,
-      `DESCRIPTION:${state.hero.quote || ''}`,
+      `DESCRIPTION:${state.closing.message || state.hero.quote || ''}`,
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
@@ -996,6 +961,22 @@
           <input type="checkbox" id="toggleAiNote" ${state.meta.showAiDemoNote ? 'checked' : ''} />
           Hiện dòng ghi chú "Ảnh minh họa AI" dưới ảnh bìa
         </label>
+      </div>
+
+      <div class="admin-section">
+        <h3 class="admin-section-title">Lời mời &amp; Cảm ơn cuối trang</h3>
+        <div class="form-group">
+          <label>Tiêu đề</label>
+          <input data-bind="closing.title" value="${esc(state.closing.title)}" />
+        </div>
+        <div class="form-group">
+          <label>Nội dung</label>
+          <textarea data-bind="closing.message" rows="3">${esc(state.closing.message)}</textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Chữ ký</label>
+          <input data-bind="closing.signature" value="${esc(state.closing.signature)}" />
+        </div>
       </div>
 
       <div class="admin-section">
@@ -1203,21 +1184,7 @@
   }
 
   function buildGithubTab() {
-    const rsvps = state.rsvps || [];
-    const attending = rsvps.filter(r => r.attendance === 'yes');
-    const absent = rsvps.filter(r => r.attendance === 'no');
-    const totalPeople = attending.reduce((sum, r) => sum + (Number(r.guests) || 1), 0);
     return `
-      <div class="admin-section">
-        <h3 class="admin-section-title">Thống kê xác nhận tham dự (RSVP)</h3>
-        <div class="stats-mini-grid">
-          <div class="stat-mini"><strong>${attending.length}</strong><span>Nhóm đến dự</span></div>
-          <div class="stat-mini"><strong>${absent.length}</strong><span>Vắng mặt</span></div>
-          <div class="stat-mini"><strong>${totalPeople}</strong><span>Tổng số khách</span></div>
-        </div>
-        <button type="button" class="btn-outline btn-sm" id="exportRsvpCsvBtn">Xuất danh sách RSVP (.csv)</button>
-      </div>
-
       <div class="admin-section">
         <h3 class="admin-section-title">Lưu cấu hình lên GitHub Pages</h3>
         <p class="admin-hint">Vì trang chạy hoàn toàn tĩnh (không cần server/database), mọi thay đổi trên web có thể xuất thành 1 file duy nhất để cập nhật thẳng lên GitHub:</p>
@@ -1226,28 +1193,11 @@
           <li>Chép ảnh thật vào <code>assets/images/</code> và nhạc MP3 vào <code>assets/music/</code> (nếu có).</li>
           <li>Ghi đè file <code>data/wedding-config.json</code> rồi commit &amp; push lên GitHub Pages.</li>
         </ol>
-        <div class="inline-row" style="margin-bottom:10px;">
+        <div class="inline-row" style="margin-bottom:12px;">
           <button type="button" class="btn-primary btn-sm" id="exportJsonBtn">Tải wedding-config.json</button>
           <label class="file-btn">Nhập file JSON<input type="file" accept="application/json,.json" id="importJsonInput" /></label>
         </div>
         <button type="button" class="btn-danger" id="resetDemoBtn">Khôi phục dữ liệu mẫu AI ban đầu</button>
-      </div>
-
-      <div class="admin-section">
-        <h3 class="admin-section-title">Danh sách phản hồi (${rsvps.length})</h3>
-        ${rsvps.length ? rsvps.slice().reverse().map((r, revIdx) => {
-          const idx = rsvps.length - 1 - revIdx;
-          const badge = r.attendance === 'yes' ? `Tham dự (${esc(r.guests || 1)})` : 'Vắng mặt';
-          return `
-            <div class="admin-card" style="padding:10px 12px;">
-              <div class="inline-row" style="justify-content:space-between;">
-                <strong style="font-size:0.82rem;color:var(--ink-deep)">${esc(r.name)}</strong>
-                <button type="button" class="link-btn" data-del-rsvp="${idx}" style="color:#a44242">Xóa</button>
-              </div>
-              <p style="margin:3px 0 0;font-size:0.77rem;color:var(--ink-muted)">${esc(r.side)} · ${badge}</p>
-            </div>
-          `;
-        }).join('') : '<p class="admin-hint">Chưa có phản hồi tham dự nào.</p>'}
       </div>
     `;
   }
@@ -1496,7 +1446,6 @@
 
     if (tab === 'github') {
       $('exportJsonBtn')?.addEventListener('click', exportConfigJson);
-      $('exportRsvpCsvBtn')?.addEventListener('click', exportRsvpCsv);
       $('importJsonInput')?.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -1522,13 +1471,6 @@
         renderAdminTab('github');
         showToast('Đã khôi phục dữ liệu mẫu ban đầu.');
       });
-      body.querySelectorAll('[data-del-rsvp]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.rsvps.splice(Number(btn.dataset.delRsvp), 1);
-          saveState(true);
-          renderAdminTab('github');
-        });
-      });
     }
   }
 
@@ -1541,28 +1483,6 @@
     a.click();
     URL.revokeObjectURL(url);
     showToast('Đã tải file wedding-config.json!');
-  }
-
-  function exportRsvpCsv() {
-    const rows = [['Tên khách', 'Khách của', 'Tham dự', 'Số người', 'Thời gian']];
-    (state.rsvps || []).forEach(r => {
-      rows.push([
-        r.name,
-        r.side,
-        r.attendance === 'yes' ? 'Có' : 'Không',
-        String(r.guests ?? 0),
-        r.createdAt || ''
-      ]);
-    });
-    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'danh-sach-rsvp.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Đã xuất danh sách RSVP (.csv)!');
   }
 
   /* -------------------- LOAD CONFIG -------------------- */
@@ -1602,32 +1522,8 @@
     $('openEnvelopeCta').addEventListener('click', openEnvelope);
     $('reopenEnvelopeBtn').addEventListener('click', reopenEnvelope);
     $('downloadIcsBtn').addEventListener('click', downloadIcs);
+    $('closingSaveDateBtn').addEventListener('click', downloadIcs);
     $('musicToggleBtn').addEventListener('click', () => musicEngine.toggle());
-
-    $('rsvpForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = $('rsvpName').value.trim();
-      const side = $('rsvpSide').value;
-      const guests = Math.max(1, Number($('rsvpGuests').value) || 1);
-      const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'yes';
-      if (!name) return;
-      state.rsvps.push({
-        id: `r-${Date.now()}`,
-        name,
-        side,
-        attendance,
-        guests: attendance === 'yes' ? guests : 0,
-        createdAt: new Date().toISOString()
-      });
-      saveState(true);
-      const feedback = $('rsvpFeedback');
-      feedback.textContent = attendance === 'yes'
-        ? `Cảm ơn ${name}! Gia đình rất mong được đón tiếp bạn.`
-        : `Cảm ơn ${name} đã phản hồi. Rất tiếc khi không thể gặp bạn trong ngày vui!`;
-      feedback.hidden = false;
-      e.target.reset();
-      showToast('Đã ghi nhận xác nhận tham dự!');
-    });
 
     $('lightboxClose').addEventListener('click', closeLightbox);
     $('lightboxPrev').addEventListener('click', () => stepLightbox(-1));

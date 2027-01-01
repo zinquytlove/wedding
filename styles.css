@@ -1556,45 +1556,87 @@ a {
   color: var(--ink-body);
 }
 
+/* ==================== CLOSING INVITATION & THANK YOU ==================== */
+.closing-section {
+  padding-block: clamp(72px, 10vw, 112px);
+}
+
+.closing-card {
+  position: relative;
+  text-align: center;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(40px, 6vw, 64px) clamp(24px, 5vw, 56px);
+  box-shadow: var(--shadow-card);
+}
+
+.closing-card::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(203, 184, 154, 0.34);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+.closing-message {
+  margin: 22px auto 20px;
+  max-width: 54ch;
+  font-family: var(--font-serif-soft);
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+.closing-signature {
+  margin: 0 0 28px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  font-weight: 500;
+  color: var(--blue-primary);
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 /* ==================== FOOTER ==================== */
 .site-footer {
   text-align: center;
-  padding: 72px 20px 92px;
+  padding: 58px 20px 76px;
   background: linear-gradient(180deg, #f0f5fa 0%, #e1ecf6 100%);
   border-top: 1px solid var(--border-soft);
 }
 
 .footer-monogram {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   letter-spacing: 0.28em;
   color: var(--blue-primary);
 }
 
-.footer-title {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 2.7rem);
-  font-weight: 500;
-  color: var(--ink-deep);
-}
-
-.footer-text {
-  margin: 0 auto 18px;
-  max-width: 48ch;
-  font-size: 0.94rem;
-  color: var(--ink-muted);
-}
-
 .footer-names {
-  margin: 0 0 16px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.85rem;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.75rem;
   line-height: 1.35;
   color: var(--ink-deep);
+}
+
+.footer-date {
+  margin: 0 0 18px;
+  font-family: var(--font-serif-soft);
+  font-size: 0.96rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
 }
 
 .footer-meta {
