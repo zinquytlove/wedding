@@ -16,7 +16,7 @@
     "quote": "Hạnh phúc không phải là điểm đến, mà là hành trình hai trái tim cùng nhau đi qua từng mùa nắng dịu.",
     "coverImage": "assets/images/hero-couple.jpg",
     "dateDisplay": "24 . 05 . 2027",
-    "locationShort": "TP. Hồ Chí Minh"
+    "locationShort": "TP. Bắc Ninh"
   },
   "weddingDate": {
     "isoDate": "2027-05-24T18:00:00+07:00",
@@ -30,10 +30,10 @@
     "shortName": "Văn Quyết",
     "fullName": "Nguyễn Văn Quyết",
     "roleLabel": "Chú rể",
-    "order": "Thứ nam",
-    "father": "Ông Nguyễn Quốc Bảo",
-    "mother": "Bà Hoàng Thanh Hà",
-    "hometown": "Quận 3, TP. Hồ Chí Minh",
+    "order": "",
+    "father": "Ông Nguyễn Đình Quang",
+    "mother": "Bà Vũ Thị Sắc",
+    "hometown": "thôn Ngọc Quan, xã Lâm Thao, TP. Bắc Ninh",
     "bio": "Một người yêu sự bình yên, luôn tin rằng những điều dịu dàng nhất lại bền lâu nhất.",
     "photo": "assets/images/groom.jpg"
   },
@@ -41,10 +41,10 @@
     "shortName": "Quỳnh Duyên",
     "fullName": "Nguyễn Quỳnh Duyên",
     "roleLabel": "Cô dâu",
-    "order": "Út nữ",
+    "order": "",
     "father": "Ông Nguyễn Văn Hùng",
     "mother": "Bà Lê Thị Mai",
-    "hometown": "TP. Đà Lạt, Lâm Đồng",
+    "hometown": "Hưng Yên",
     "bio": "Cô gái mê hoa cẩm tú cầu xanh, trà ấm buổi sớm và những chuyến đi có anh bên cạnh.",
     "photo": "assets/images/bride.jpg"
   },
@@ -57,8 +57,8 @@
       "dateText": "Chủ Nhật, 24/05/2027",
       "lunarText": "19/04 năm Đinh Mùi",
       "venue": "Tư gia Nhà Trai",
-      "address": "128 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
-      "mapUrl": "https://maps.google.com/?q=128+Nguyen+Dinh+Chieu+Quan+3+TP+HCM",
+      "address": "thôn Ngọc Quan, xã Lâm Thao, TP. Bắc Ninh",
+      "mapUrl": "https://maps.app.goo.gl/Xdr23y4ie2fm74q8A",
       "note": "Gia đình đón tiếp trà ấm và dùng bữa thân mật sau nghi lễ."
     },
     {
@@ -124,9 +124,9 @@
       {
         "id": "groom-bank",
         "label": "Mừng cưới Nhà Trai",
-        "bankId": "VCB",
-        "bankName": "Vietcombank",
-        "accountNumber": "0123456789",
+        "bankId": "ACB",
+        "bankName": "ACB",
+        "accountNumber": "2827411",
         "accountName": "NGUYEN VAN QUYET",
         "transferNote": "Mung cuoi Van Quyet Quynh Duyen",
         "customQrImage": ""
@@ -134,9 +134,9 @@
       {
         "id": "bride-bank",
         "label": "Mừng cưới Nhà Gái",
-        "bankId": "TCB",
-        "bankName": "Techcombank",
-        "accountNumber": "9876543210",
+        "bankId": "MB",
+        "bankName": "MB Bank",
+        "accountNumber": "0927181588",
         "accountName": "NGUYEN QUYNH DUYEN",
         "transferNote": "Mung cuoi Quynh Duyen Van Quyet",
         "customQrImage": ""
