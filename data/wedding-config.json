@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Thiệp Cưới Online — Minh Quân & Thanh Trúc",
-    "monogram": "Q & T",
-    "adminPin": "2026",
-    "showAiDemoNote": true
+    "title": "Thiệp Cưới Online — Văn Quyết & Quỳnh Duyên",
+    "monogram": "Q & D",
+    "adminPasswordHash": "pbkdf2-sha256$100000$d9cef3412372fa77daa42baab6b483dd$96ea28d78182d9ddcf2c330d512d1184c91b7f7c01c70d2e68e6eb11773c4b6d",
+    "showAiDemoNote": false
   },
   "envelope": {
     "greetingPrefix": "Trân trọng kính mời",
@@ -27,22 +27,22 @@
     "day": 24
   },
   "groom": {
-    "shortName": "Minh Quân",
-    "fullName": "Hoàng Minh Quân",
+    "shortName": "Văn Quyết",
+    "fullName": "Nguyễn Văn Quyết",
     "roleLabel": "Chú rể",
     "order": "Thứ nam",
-    "father": "Ông Hoàng Quốc Bảo",
-    "mother": "Bà Nguyễn Thanh Hà",
+    "father": "Ông Nguyễn Quốc Bảo",
+    "mother": "Bà Hoàng Thanh Hà",
     "hometown": "Quận 3, TP. Hồ Chí Minh",
     "bio": "Một người yêu sự bình yên, luôn tin rằng những điều dịu dàng nhất lại bền lâu nhất.",
     "photo": "assets/images/groom.jpg"
   },
   "bride": {
-    "shortName": "Thanh Trúc",
-    "fullName": "Trần Ngọc Thanh Trúc",
+    "shortName": "Quỳnh Duyên",
+    "fullName": "Nguyễn Quỳnh Duyên",
     "roleLabel": "Cô dâu",
     "order": "Út nữ",
-    "father": "Ông Trần Văn Hùng",
+    "father": "Ông Nguyễn Văn Hùng",
     "mother": "Bà Lê Thị Mai",
     "hometown": "TP. Đà Lạt, Lâm Đồng",
     "bio": "Cô gái mê hoa cẩm tú cầu xanh, trà ấm buổi sớm và những chuyến đi có anh bên cạnh.",
@@ -76,7 +76,7 @@
   ],
   "venueBanner": {
     "image": "assets/images/gallery-venue.jpg",
-    "caption": "Không gian tiệc cưới gợi ý · The Glasshouse Garden"
+    "caption": "Không gian tiệc cưới · The Glasshouse Garden"
   },
   "gallery": [
     {
@@ -127,8 +127,8 @@
         "bankId": "VCB",
         "bankName": "Vietcombank",
         "accountNumber": "0123456789",
-        "accountName": "HOANG MINH QUAN",
-        "transferNote": "Mung cuoi Minh Quan Thanh Truc",
+        "accountName": "NGUYEN VAN QUYET",
+        "transferNote": "Mung cuoi Van Quyet Quynh Duyen",
         "customQrImage": ""
       },
       {
@@ -137,8 +137,8 @@
         "bankId": "TCB",
         "bankName": "Techcombank",
         "accountNumber": "9876543210",
-        "accountName": "TRAN NGOC THANH TRUC",
-        "transferNote": "Mung cuoi Thanh Truc Minh Quan",
+        "accountName": "NGUYEN QUYNH DUYEN",
+        "transferNote": "Mung cuoi Quynh Duyen Van Quyet",
         "customQrImage": ""
       }
     ]
@@ -147,9 +147,6 @@
     "eyebrow": "LỜI MỜI & CẢM ƠN",
     "title": "Hẹn gặp bạn trong ngày vui",
     "message": "Ngày trọng đại sẽ trở nên trọn vẹn hơn bao giờ hết khi có sự hiện diện, nụ cười và lời chúc tốt đẹp của gia đình, người thân và những người bạn trân quý. Rất hân hạnh được đón tiếp quý khách đến chung vui cùng hai gia đình chúng tôi.",
-    "signature": "Trân trọng, Minh Quân & Thanh Trúc"
-  },
-  "footer": {
-    "note": "Thiết kế thiệp cưới online · Sẵn sàng triển khai trên GitHub Pages"
+    "signature": "Trân trọng, Văn Quyết & Quỳnh Duyên"
   }
 }

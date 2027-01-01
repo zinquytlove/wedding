@@ -1,52 +1,37 @@
-# Thiệp Cưới Online — Tông Xanh Dương & Trắng (Prototype)
+# Thiệp Cưới Online — Văn Quyết & Quỳnh Duyên
 
-Trang thiệp cưới online hiện đại, nhẹ nhàng thanh thoát theo phong cách fine-art **Xanh dương & Trắng**, lấy cảm hứng từ các mẫu thiệp cưới Việt Nam nổi bật gần đây (hiệu ứng mở phong bì dấu sáp xanh, cánh hoa bay nhẹ, lịch tháng đánh dấu ngày cưới, đếm ngược, bản đồ chỉ đường, hộp mừng cưới **VietQR**, xác nhận tham dự RSVP).
+Trang thiệp cưới online tông **Xanh dương & Trắng** thanh thoát, tối ưu hiển thị trên điện thoại và máy tính, triển khai miễn phí trên **GitHub Pages**.
 
-Mã nguồn hoàn toàn tĩnh (**HTML + CSS + JS**, không cần server hay build step), sẵn sàng lưu trên **GitHub** và phát hành miễn phí bằng **GitHub Pages**. Bộ font tiếng Việt (**Playfair Display + Lora + Be Vietnam Pro**) được nhúng trực tiếp trong `assets/fonts/` để hiển thị sắc nét trên mọi thiết bị, không lo lỗi font khi mất mạng hoặc xem trên Windows.
+- **Trang web live:** `https://zinquytlove.github.io/wedding/`
+- **Font tiếng Việt nhúng sẵn** (`assets/fonts/`): Playfair Display + Lora + Be Vietnam Pro (không phụ thuộc CDN).
 
 ## Cấu trúc thư mục
 
 ```text
 wedding-invitation/
-├── index.html                 # Giao diện chế độ Khách & ngăn Quản trị
+├── index.html                 # Giao diện khách mời & ngăn quản trị ẩn
 ├── styles.css                 # Hệ màu xanh dương – trắng, hiệu ứng & responsive
-├── app.js                     # Logic thiệp cưới, nhạc Web Audio, VietQR, Admin CRUD
+├── app.js                     # Logic thiệp, nhạc nền, VietQR, xác thực PBKDF2-SHA256
 ├── data/
-│   └── wedding-config.json    # File dữ liệu duy nhất của thiệp cưới
+│   └── wedding-config.json    # Dữ liệu cấu hình chính của thiệp cưới
 └── assets/
     ├── fonts/                 # Font tiếng Việt nhúng sẵn (.woff2 + fonts.css)
-    ├── images/                # Ảnh cưới (6 ảnh mẫu AI tối ưu)
-    └── music/                 # Nơi thả file nhạc nền .mp3 thật của bạn
+    ├── images/                # Ảnh cưới (thay trực tiếp tại đây khi có ảnh thật)
+    └── music/                 # Nơi thả file nhạc nền .mp3 thật
 ```
 
-## 2 Chế độ sử dụng
+## Truy cập chế độ Quản trị (đã ẩn khỏi khách mời)
 
-1. **Chế độ Khách (Guest Mode)**
-   - Hiệu ứng mở phong bì có dấu sáp chữ lồng (`Q & T`) và tự động bật nhạc nền dịu nhẹ.
-   - Hỗ trợ cá nhân hóa tên từng khách mời qua đường link: `?guest=Anh%20Minh%20%26%20Gia%20đình`.
-   - Đếm ngược thời gian thực, lịch tháng đánh dấu ngày cưới, tải lịch `.ics`, Google Maps chỉ đường.
-   - Album ảnh có Lightbox phóng to.
-   - Hộp mừng cưới tích hợp **VietQR** tự động cho cả Nhà Trai & Nhà Gái, sao chép số tài khoản 1 chạm.
-   - Thẻ **Lời mời & Cảm ơn** trang nhã ở cuối trang.
+Giao diện khách mời hoàn toàn không hiển thị nút quản trị hay thông tin mật khẩu. Để mở màn hình đăng nhập quản trị:
+- Thêm **`?admin=1`** vào cuối đường dẫn (ví dụ: `https://zinquytlove.github.io/wedding/?admin=1`), **hoặc** chạm nhanh 5 lần vào chữ lồng `Q & D` ở cuối trang.
+- Mật khẩu quản trị được bảo vệ bằng hàm băm một chiều **PBKDF2-HMAC-SHA256** (có salt ngẫu nhiên, 100.000 vòng lặp) — không lưu mật khẩu gốc trong mã nguồn.
 
-2. **Chế độ Quản trị (Admin Mode)**
-   - Nhấn nút **Quản trị** (góc trên phải hoặc nút tròn góc dưới phải) — hoặc truy cập `?admin=1`.
-   - Mã PIN mặc định bản prototype: `2026` (hoặc nhấn **"Vào nhanh bản Demo"**).
-   - Chỉnh sửa **trực tiếp (live preview)**: tên cặp đôi, bố mẹ hai bên, lời mời/cảm ơn cuối trang, ngày giờ cưới, địa điểm, thay ảnh cưới/album (upload hoặc URL), đổi nhạc nền (3 giai điệu có sẵn, upload MP3, hoặc dán link), thay thông tin ngân hàng/mã QR, tạo link mời riêng cho từng khách, và tải file `wedding-config.json`.
+## Khi có ảnh cưới & nhạc thật
 
-## Cách xem trên máy tính Windows (`F:\000.Emmmm\wedding-invitation`)
+1. Nén ảnh gọn (< 300 KB/ảnh) và chép vào `assets/images/` (giữ nguyên tên file cũ nếu muốn thay nhanh: `hero-couple.jpg`, `groom.jpg`, `bride.jpg`, `gallery-coast.jpg`, `gallery-rings.jpg`, `gallery-venue.jpg`), hoặc đổi đường dẫn trong **Quản trị → Ảnh cưới**.
+2. Chép file nhạc `.mp3` vào `assets/music/` và cập nhật trong **Quản trị → Nhạc nền**.
+3. Cập nhật thông tin/tài khoản ngân hàng thật trong **Quản trị**, nhấn **Tải `wedding-config.json`** ghi đè vào `data/wedding-config.json`, rồi `git push` lên nhánh `main` — GitHub Pages sẽ tự động cập nhật sau ~1 phút.
 
-1. Giải nén (hoặc `git clone`) toàn bộ thư mục vào `F:\000.Emmmm\wedding-invitation`.
-2. Mở file `index.html` trực tiếp bằng Chrome/Edge — hoặc mở terminal tại thư mục đó và chạy:
-   ```powershell
-   python -m http.server 4173
-   ```
-   rồi mở `http://localhost:4173` trên trình duyệt (khuyên dùng khi kiểm thử đọc `data/wedding-config.json`).
+## Link mời riêng từng khách
 
-## Cách triển khai đơn giản lên GitHub Pages
-
-1. Tạo 1 repository mới trên GitHub (ví dụ: `thiep-cuoi-online`) và đẩy toàn bộ thư mục này lên nhánh `main`.
-2. Vào **Settings → Pages → Build and deployment**:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` / `/ (root)` → nhấn **Save**.
-3. Sau 1–2 phút, thiệp cưới sẽ hoạt động tại `https://<ten-github>.github.io/thiep-cuoi-online/`.
+Thêm `?guest=Tên%20Khách` vào cuối đường dẫn (ví dụ: `https://zinquytlove.github.io/wedding/?guest=Anh%20Minh%20%26%20Gia%20%C4%91%C3%ACnh`) hoặc dùng công cụ tạo link nhanh trong **Quản trị → Thông tin**.

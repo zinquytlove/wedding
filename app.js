@@ -1,13 +1,13 @@
 /* =========================================================
    SERENE BLUE & WHITE VIETNAMESE WEDDING INVITATION
-   Guest Mode + Live Admin Customizer + Web Audio + VietQR
+   Guest Mode + Hidden Admin Customizer (PBKDF2-SHA256)
    ========================================================= */
 
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'wedding_invitation_config_v3';
-  const AUDIO_STORAGE_NOTE = 'wedding_invitation_custom_audio_name_v3';
+  const STORAGE_KEY = 'wedding_invitation_config_v4';
+  const AUDIO_STORAGE_NOTE = 'wedding_invitation_custom_audio_name_v4';
 
   const VIETNAM_BANKS = [
     { id: 'VCB', name: 'Vietcombank' },
@@ -62,10 +62,10 @@
 
   const DEFAULT_CONFIG = {
     meta: {
-      title: 'Thiệp Cưới Online — Minh Quân & Thanh Trúc',
-      monogram: 'Q & T',
-      adminPin: '2026',
-      showAiDemoNote: true
+      title: 'Thiệp Cưới Online — Văn Quyết & Quỳnh Duyên',
+      monogram: 'Q & D',
+      adminPasswordHash: 'pbkdf2-sha256$100000$d9cef3412372fa77daa42baab6b483dd$96ea28d78182d9ddcf2c330d512d1184c91b7f7c01c70d2e68e6eb11773c4b6d',
+      showAiDemoNote: false
     },
     envelope: {
       greetingPrefix: 'Trân trọng kính mời',
@@ -89,22 +89,22 @@
       day: 24
     },
     groom: {
-      shortName: 'Minh Quân',
-      fullName: 'Hoàng Minh Quân',
+      shortName: 'Văn Quyết',
+      fullName: 'Nguyễn Văn Quyết',
       roleLabel: 'Chú rể',
       order: 'Thứ nam',
-      father: 'Ông Hoàng Quốc Bảo',
-      mother: 'Bà Nguyễn Thanh Hà',
+      father: 'Ông Nguyễn Quốc Bảo',
+      mother: 'Bà Hoàng Thanh Hà',
       hometown: 'Quận 3, TP. Hồ Chí Minh',
       bio: 'Một người yêu sự bình yên, luôn tin rằng những điều dịu dàng nhất lại bền lâu nhất.',
       photo: 'assets/images/groom.jpg'
     },
     bride: {
-      shortName: 'Thanh Trúc',
-      fullName: 'Trần Ngọc Thanh Trúc',
+      shortName: 'Quỳnh Duyên',
+      fullName: 'Nguyễn Quỳnh Duyên',
       roleLabel: 'Cô dâu',
       order: 'Út nữ',
-      father: 'Ông Trần Văn Hùng',
+      father: 'Ông Nguyễn Văn Hùng',
       mother: 'Bà Lê Thị Mai',
       hometown: 'TP. Đà Lạt, Lâm Đồng',
       bio: 'Cô gái mê hoa cẩm tú cầu xanh, trà ấm buổi sớm và những chuyến đi có anh bên cạnh.',
@@ -138,7 +138,7 @@
     ],
     venueBanner: {
       image: 'assets/images/gallery-venue.jpg',
-      caption: 'Không gian tiệc cưới gợi ý · The Glasshouse Garden'
+      caption: 'Không gian tiệc cưới · The Glasshouse Garden'
     },
     gallery: [
       { id: 'g1', src: 'assets/images/hero-couple.jpg', caption: 'Dưới vòm hoa cẩm tú cầu xanh' },
@@ -165,8 +165,8 @@
           bankId: 'VCB',
           bankName: 'Vietcombank',
           accountNumber: '0123456789',
-          accountName: 'HOANG MINH QUAN',
-          transferNote: 'Mung cuoi Minh Quan Thanh Truc',
+          accountName: 'NGUYEN VAN QUYET',
+          transferNote: 'Mung cuoi Van Quyet Quynh Duyen',
           customQrImage: ''
         },
         {
@@ -175,8 +175,8 @@
           bankId: 'TCB',
           bankName: 'Techcombank',
           accountNumber: '9876543210',
-          accountName: 'TRAN NGOC THANH TRUC',
-          transferNote: 'Mung cuoi Thanh Truc Minh Quan',
+          accountName: 'NGUYEN QUYNH DUYEN',
+          transferNote: 'Mung cuoi Quynh Duyen Van Quyet',
           customQrImage: ''
         }
       ]
@@ -185,12 +185,76 @@
       eyebrow: 'LỜI MỜI & CẢM ƠN',
       title: 'Hẹn gặp bạn trong ngày vui',
       message: 'Ngày trọng đại sẽ trở nên trọn vẹn hơn bao giờ hết khi có sự hiện diện, nụ cười và lời chúc tốt đẹp của gia đình, người thân và những người bạn trân quý. Rất hân hạnh được đón tiếp quý khách đến chung vui cùng hai gia đình chúng tôi.',
-      signature: 'Trân trọng, Minh Quân & Thanh Trúc'
-    },
-    footer: {
-      note: 'Thiết kế thiệp cưới online · Sẵn sàng triển khai trên GitHub Pages'
+      signature: 'Trân trọng, Văn Quyết & Quỳnh Duyên'
     }
   };
+
+  /* -------------------- PASSWORD HASHING (PBKDF2-HMAC-SHA256) -------------------- */
+  function bytesToHex(bytes) {
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function hexToBytes(hex) {
+    const out = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < out.length; i++) {
+      out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    }
+    return out;
+  }
+
+  function constantTimeEqualHex(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) {
+      diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    }
+    return diff === 0;
+  }
+
+  async function derivePbkdf2Sha256(password, saltBytes, iterations) {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error('Trình duyệt không hỗ trợ Web Crypto API (hãy mở qua https:// hoặc http://localhost).');
+    }
+    const enc = new TextEncoder();
+    const keyMaterial = await window.crypto.subtle.importKey(
+      'raw',
+      enc.encode(password),
+      'PBKDF2',
+      false,
+      ['deriveBits']
+    );
+    const derivedBits = await window.crypto.subtle.deriveBits(
+      {
+        name: 'PBKDF2',
+        hash: 'SHA-256',
+        salt: saltBytes,
+        iterations
+      },
+      keyMaterial,
+      256
+    );
+    return bytesToHex(new Uint8Array(derivedBits));
+  }
+
+  async function hashPassword(password) {
+    const iterations = 100000;
+    const salt = new Uint8Array(16);
+    window.crypto.getRandomValues(salt);
+    const hashHex = await derivePbkdf2Sha256(password, salt, iterations);
+    return `pbkdf2-sha256$${iterations}$${bytesToHex(salt)}$${hashHex}`;
+  }
+
+  async function verifyPassword(password, storedHash) {
+    if (!storedHash || typeof storedHash !== 'string') return false;
+    const parts = storedHash.split('$');
+    if (parts.length !== 4 || parts[0] !== 'pbkdf2-sha256') return false;
+    const iterations = Number(parts[1]);
+    const saltHex = parts[2];
+    const expectedHex = parts[3];
+    if (!iterations || !saltHex || !expectedHex) return false;
+    const computedHex = await derivePbkdf2Sha256(password, hexToBytes(saltHex), iterations);
+    return constantTimeEqualHex(computedHex, expectedHex);
+  }
 
   /* -------------------- STATE -------------------- */
   let state = clone(DEFAULT_CONFIG);
@@ -525,6 +589,7 @@
 
     // Couple
     $('groomPhoto').src = state.groom.photo;
+    $('groomPhoto').alt = `Chú rể ${state.groom.fullName}`;
     setText('groomRole', `${state.groom.roleLabel} · ${state.groom.order}`);
     setText('groomFullName', state.groom.fullName);
     setText('groomFather', state.groom.father);
@@ -533,6 +598,7 @@
     setText('groomBio', state.groom.bio);
 
     $('bridePhoto').src = state.bride.photo;
+    $('bridePhoto').alt = `Cô dâu ${state.bride.fullName}`;
     setText('brideRole', `${state.bride.roleLabel} · ${state.bride.order}`);
     setText('brideFullName', state.bride.fullName);
     setText('brideFather', state.bride.father);
@@ -591,11 +657,10 @@
     setText('closingMessage', state.closing.message);
     setText('closingSignature', state.closing.signature);
 
-    // Footer
+    // Minimal Footer
     setText('footerMonogram', state.meta.monogram);
     setText('footerNames', `${state.groom.shortName} & ${state.bride.shortName}`);
     setText('footerDate', state.hero.dateDisplay);
-    setText('footerMeta', state.footer.note);
   }
 
   function renderCalendar() {
@@ -667,7 +732,7 @@
             <button type="button" class="btn-primary btn-sm" data-copy-acc="${esc(acc.accountNumber)}">Sao chép STK</button>
             <button type="button" class="btn-outline btn-sm" data-copy-note="${esc(acc.transferNote)}">Copy nội dung</button>
           </div>
-          <p class="gift-demo-badge">${acc.customQrImage ? 'Mã QR tùy chỉnh đã tải lên' : 'Tự động tạo VietQR · Thay số TK mẫu trong mục Quản trị'}</p>
+          <p class="gift-demo-badge">${acc.customQrImage ? 'Mã QR chuyển khoản' : 'Quét mã VietQR hoặc sao chép số tài khoản'}</p>
         </article>
       `;
     }).join('');
@@ -864,7 +929,7 @@
     requestAnimationFrame(draw);
   }
 
-  /* -------------------- ADMIN ACCESS & DRAWER -------------------- */
+  /* -------------------- HIDDEN ADMIN ACCESS & DRAWER -------------------- */
   function requestAdminAccess() {
     if (adminUnlocked) {
       openAdminDrawer();
@@ -947,20 +1012,24 @@
           <label>Câu quote lãng mạn</label>
           <textarea data-bind="hero.quote" rows="2">${esc(state.hero.quote)}</textarea>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Địa điểm ngắn gọn</label>
-            <input data-bind="hero.locationShort" value="${esc(state.hero.locationShort)}" />
-          </div>
-          <div class="form-group">
-            <label>Mã PIN quản trị</label>
-            <input data-bind="meta.adminPin" value="${esc(state.meta.adminPin)}" />
-          </div>
+        <div class="form-group">
+          <label>Địa điểm ngắn gọn</label>
+          <input data-bind="hero.locationShort" value="${esc(state.hero.locationShort)}" />
         </div>
         <label class="inline-row" style="font-size:0.82rem;cursor:pointer;">
           <input type="checkbox" id="toggleAiNote" ${state.meta.showAiDemoNote ? 'checked' : ''} />
-          Hiện dòng ghi chú "Ảnh minh họa AI" dưới ảnh bìa
+          Hiện dòng ghi chú "Hình ảnh minh họa tạm thời" dưới ảnh bìa
         </label>
+      </div>
+
+      <div class="admin-section">
+        <h3 class="admin-section-title">Bảo mật Quản trị (PBKDF2-SHA256)</h3>
+        <p class="admin-hint">Mật khẩu chỉ được lưu dưới dạng chuỗi băm một chiều có salt (không lưu bản gốc). Nhập mật khẩu mới bên dưới nếu bạn muốn thay đổi.</p>
+        <div class="form-group">
+          <label for="newAdminPassInput">Mật khẩu mới</label>
+          <input id="newAdminPassInput" type="password" placeholder="Tối thiểu 6 ký tự..." autocomplete="new-password" />
+        </div>
+        <button type="button" class="btn-outline btn-sm" id="updateAdminPassBtn">Cập nhật mật khẩu</button>
       </div>
 
       <div class="admin-section">
@@ -1197,7 +1266,7 @@
           <button type="button" class="btn-primary btn-sm" id="exportJsonBtn">Tải wedding-config.json</button>
           <label class="file-btn">Nhập file JSON<input type="file" accept="application/json,.json" id="importJsonInput" /></label>
         </div>
-        <button type="button" class="btn-danger" id="resetDemoBtn">Khôi phục dữ liệu mẫu AI ban đầu</button>
+        <button type="button" class="btn-danger" id="resetDemoBtn">Khôi phục cấu hình mặc định</button>
       </div>
     `;
   }
@@ -1227,6 +1296,21 @@
         state.meta.showAiDemoNote = e.target.checked;
         renderGuest();
         saveState(true);
+      });
+      $('updateAdminPassBtn')?.addEventListener('click', async () => {
+        const val = $('newAdminPassInput').value;
+        if (!val || val.length < 6) {
+          showToast('Vui lòng nhập mật khẩu tối thiểu 6 ký tự.');
+          return;
+        }
+        try {
+          state.meta.adminPasswordHash = await hashPassword(val);
+          $('newAdminPassInput').value = '';
+          saveState();
+          showToast('Đã băm & cập nhật mật khẩu mới (nhớ tải JSON khi đẩy GitHub).');
+        } catch (err) {
+          showToast(err.message || 'Không thể băm mật khẩu trên trình duyệt này.');
+        }
       });
       const guestInput = $('customGuestInput');
       const linkBox = $('customGuestLink');
@@ -1464,12 +1548,12 @@
         reader.readAsText(file);
       });
       $('resetDemoBtn')?.addEventListener('click', () => {
-        if (!confirm('Khôi phục toàn bộ ảnh mẫu AI và thông tin mặc định ban đầu?')) return;
+        if (!confirm('Khôi phục toàn bộ cấu hình mặc định ban đầu?')) return;
         localStorage.removeItem(STORAGE_KEY);
         state = clone(DEFAULT_CONFIG);
         renderGuest();
         renderAdminTab('github');
-        showToast('Đã khôi phục dữ liệu mẫu ban đầu.');
+        showToast('Đã khôi phục cấu hình mặc định.');
       });
     }
   }
@@ -1538,20 +1622,46 @@
       if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
-    $('openAdminTopBtn').addEventListener('click', requestAdminAccess);
-    $('openAdminFab').addEventListener('click', requestAdminAccess);
+    // Hidden Admin login modal
     $('pinCloseBtn').addEventListener('click', () => { $('pinModal').hidden = true; });
     $('pinModal').addEventListener('click', (e) => {
       if (e.target === $('pinModal')) $('pinModal').hidden = true;
     });
-    $('pinDemoBtn').addEventListener('click', openAdminDrawer);
-    $('pinForm').addEventListener('submit', (e) => {
+    $('pinForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const entered = $('pinInput').value.trim();
-      if (entered === String(state.meta.adminPin || '2026')) {
-        openAdminDrawer();
-      } else {
-        $('pinError').hidden = false;
+      const entered = $('pinInput').value;
+      const errEl = $('pinError');
+      const submitBtn = $('pinSubmitBtn');
+      errEl.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang kiểm tra...';
+      try {
+        const ok = await verifyPassword(entered, state.meta.adminPasswordHash);
+        if (ok) {
+          openAdminDrawer();
+        } else {
+          errEl.textContent = 'Mật khẩu chưa đúng. Vui lòng thử lại.';
+          errEl.hidden = false;
+        }
+      } catch (err) {
+        errEl.textContent = err.message || 'Không thể xác thực trên trình duyệt này.';
+        errEl.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Đăng nhập';
+      }
+    });
+
+    // Discreet backup trigger: 5 rapid clicks on footer monogram
+    let secretClicks = 0;
+    let secretTimer = null;
+    $('footerMonogram').addEventListener('click', () => {
+      secretClicks += 1;
+      clearTimeout(secretTimer);
+      secretTimer = setTimeout(() => { secretClicks = 0; }, 2200);
+      if (secretClicks >= 5) {
+        secretClicks = 0;
+        requestAdminAccess();
       }
     });
 
@@ -1564,8 +1674,9 @@
       btn.addEventListener('click', () => renderAdminTab(btn.dataset.tab));
     });
 
+    // Hidden Admin URL trigger: ?admin=1 (prompts for hashed password)
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
-      openAdminDrawer();
+      requestAdminAccess();
     }
 
     document.querySelectorAll('.hero-section .reveal').forEach(el => el.classList.add('is-visible'));
